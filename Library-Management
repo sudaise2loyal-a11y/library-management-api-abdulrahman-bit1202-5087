@@ -1,0 +1,54 @@
+import asyncio
+from typing import List, Dict
+
+# Data storage
+books: List[Dict] = [
+    {"id": 1, "title": "Python Basics", "status": "Available"},
+    {"id": 2, "title": "Data Structures", "status": "Available"}
+]
+
+
+# Endpoint 1: Borrow Book
+async def borrow_book(book_id: int) -> str:
+    await asyncio.sleep(1)  # simulate delay
+
+    for book in books:
+        if book["id"] == book_id:
+            if book["status"] == "Available":
+                book["status"] = "Borrowed"
+                return f"Book {book_id} borrowed successfully"
+            else:
+                return f"Book {book_id} is already borrowed"
+
+    return "Book not found"
+
+
+# Endpoint 2: Return Book
+async def return_book(book_id: int) -> str:
+    await asyncio.sleep(1)  # simulate delay
+
+    for book in books:
+        if book["id"] == book_id:
+            if book["status"] == "Borrowed":
+                book["status"] = "Available"
+                return f"Book {book_id} returned successfully"
+            else:
+                return f"Book {book_id} was not borrowed"
+
+    return "Book not found"
+
+
+# Simulate multiple users
+async def main():
+    results = await asyncio.gather(
+        borrow_book(1),
+        borrow_book(2),
+        return_book(1)
+    )
+
+    for result in results:
+        print(result)
+
+
+# Run البرنامج
+asyncio.run(main())
